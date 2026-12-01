@@ -14,6 +14,8 @@ import com.esignflow.document_service.document.exception.SendValidationException
 import com.esignflow.document_service.signer.domain.Signer;
 import com.esignflow.document_service.signer.domain.SignerRepository;
 import com.esignflow.document_service.storage.StorageService;
+import com.esignflow.document_service.user.User;
+import com.esignflow.document_service.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -33,6 +35,7 @@ public class DocumentWorkflowService {
     private final ApplicationEventPublisher events;
     private final StorageService storageService;
     private final SignerRepository signerRepository;
+    private final UserRepository userRepository;
 
     @Transactional
     public Document send(UUID docId, UUID ownerId){
@@ -63,7 +66,8 @@ public class DocumentWorkflowService {
         documents.save(doc);
 
         // Publish event
-        var payloads = signers.stream().map(s -> new DocumentSentPayload(doc.getId(), doc.getOwnerID(), doc.getTitle(),s.getId(), s.getName(), s.getEmail(), s.getSigningOrder())).toList();
+        User owner = userRepository.findById(doc.getOwnerID()).orElseThrow();
+        var payloads = signers.stream().map(s -> new DocumentSentPayload(doc.getId(), owner.getFullName(), owner.getId(), doc.getTitle(),s.getId(), s.getFullName(), s.getEmail(), s.getSigningOrder())).toList();
         events.publishEvent(new DocumentSentEvent(payloads));
 
         return doc;
@@ -75,7 +79,8 @@ public class DocumentWorkflowService {
         Document doc = findOwned(docId, ownerId);
         doc.cancel();
         documents.save(doc);
-        events.publishEvent(new DocumentCancelledEvent(new DocumentCancelledPayload(doc.getId(), doc.getOwnerID(), doc.getTitle())));
+        User owner = userRepository.findById(doc.getOwnerID()).orElseThrow();
+        events.publishEvent(new DocumentCancelledEvent(new DocumentCancelledPayload(doc.getId(), owner.getFullName(), owner.getId(), doc.getTitle())));
         return doc;
     }
 
