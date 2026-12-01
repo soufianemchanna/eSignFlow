@@ -1,6 +1,7 @@
 package com.esignflow.document_service.signer.service;
 
 
+import com.esignflow.document_service.common.constant.Civility;
 import com.esignflow.document_service.document.domain.Document;
 import com.esignflow.document_service.document.domain.DocumentRepository;
 import com.esignflow.document_service.document.domain.DocumentStatus;
@@ -42,7 +43,9 @@ public class SignerService {
                 Signer.builder()
                         .id(UUID.randomUUID())
                         .email(email)
-                        .name(request.name().trim())
+                        .firstName(request.firstName())
+                        .lastName(request.lastName())
+                        .civility(Civility.valueOf(request.civility().toUpperCase(Locale.ROOT)))
                         .signingOrder(order)
                         .documentId(documentId)
                         .status(SignerStatus.PENDING)

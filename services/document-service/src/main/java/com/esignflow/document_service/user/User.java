@@ -1,6 +1,7 @@
 package com.esignflow.document_service.user;
 
 
+import com.esignflow.document_service.common.constant.Civility;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,7 +9,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Entity
 @Table(name = "users")
@@ -27,6 +31,10 @@ public class User {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "civility", nullable = false)
+    private Civility civility;
+
     @Column(name = "first_name", nullable = false)
     private String firstName;
 
@@ -38,6 +46,18 @@ public class User {
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    public String getFullName() {
+        return Stream.of(
+                        civility.name(),
+                        firstName,
+                        lastName
+                )
+                .filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(s -> !s.isBlank())
+                .collect(Collectors.joining(" "));
+    }
 
     @PrePersist void onCreate() {
         createdAt = Instant.now();

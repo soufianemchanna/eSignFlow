@@ -1,0 +1,2 @@
+# 04 - Unique Event ID Notifications
+For now no unique constraints on event_id(notifications), but we will add them in the future (idempotency). This is to avoid duplicate notifications being sent to the same user for the same event.

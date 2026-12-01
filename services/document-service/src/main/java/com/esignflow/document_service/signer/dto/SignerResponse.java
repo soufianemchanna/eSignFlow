@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public record SignerResponse(
         UUID id,
-        String name,
+        String fullName,
         String email,
         int order,
         SignerStatus status,
@@ -16,7 +16,7 @@ public record SignerResponse(
     public static SignerResponse from(Signer s){
         return new SignerResponse(
                 s.getId(),
-                s.getName(),
+                s.getFullName(),
                 s.getEmail(),
                 s.getSigningOrder(),
                 s.getStatus(),

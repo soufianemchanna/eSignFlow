@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; color: #222;">
+<p>Hello <span th:text="${signerName}">there</span>,</p>
+
+<p>
+    <strong th:text="${ownerName}">Someone</strong> has requested your signature.
+</p>
+
+<p>Document:<br/>
+    <strong th:text="${documentTitle}">Document</strong>
+</p>
+
+<p>
+    <a th:href="${signingLink}"
+       style="background:#2563eb;color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px;">
+        Review &amp; Sign
+    </a>
+</p>
+
+<p style="color:#666;font-size:12px;">
+    If you weren't expecting this, you can ignore this email.
+</p>
+</body>
+</html>

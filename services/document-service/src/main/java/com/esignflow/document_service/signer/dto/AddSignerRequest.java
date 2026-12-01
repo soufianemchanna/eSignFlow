@@ -6,7 +6,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record AddSignerRequest(
-        @NotBlank @Size(max = 255) String name,
+        @NotBlank String firstName,
+        @NotBlank String lastName,
+        @NotBlank String civility,
         @NotBlank @Email @Size(max = 255) String email,
         @Min(1) Integer order
 ) {

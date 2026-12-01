@@ -10,6 +10,11 @@ services:
       - "5433:5432"
     volumes:
       - document_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U document_svc -d document_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
   signature-postgres:
     image: postgres:16
     container_name: esignflow-signature-postgres
@@ -21,9 +26,14 @@ services:
       - "5434:5432"
     volumes:
       - signature_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U signature_svc -d signature_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
   notification-postgres:
     image: postgres:16
-    container_name: signflow-notification-postgres
+    container_name: esignflow-notification-postgres
     environment:
       POSTGRES_USER: notification_svc
       POSTGRES_PASSWORD: notification_svc
@@ -32,6 +42,11 @@ services:
       - "5435:5432"
     volumes:
       - notification_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notification_svc -d notification_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   kafka:
     image: confluentinc/cp-kafka:7.6.0
@@ -50,7 +65,7 @@ services:
       CLUSTER_ID: ZwgOVJUdR8u5RrXpcVFdkw
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
-    container_name: signflow-kafka-ui
+    container_name: esignflow-kafka-ui
     ports:
       - "8090:8080"
     environment:
