@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: notification-service
+  config:
+    import: optional:file:services/notification-service/.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: jdbc:postgresql://localhost:5432/notification_db
+    username: notification_svc
+    password: notification_svc
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    listener:
+      auto-startup: true
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  mail:
+    host: localhost
+    port: 1025
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+esignflow:
+  kafka:
+    topic: document.events
+  mail:
+    from: no-reply@esignflow.local
+  frontend:
+    base-url: http://localhost:3000
+server:
+  port: 8083

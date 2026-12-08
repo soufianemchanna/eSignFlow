@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: signature-service
+  config:
+    import: optional:file:services/signature-service/.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: jdbc:postgresql://localhost:5432/signature_db
+    username: signature_svc
+    password: signature_svc
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          timezone: UTC
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: signature-service
+      auto-offset-reset: earliest
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+server:
+  port: 8082
+
+esignflow:
+  signing:
+    token-ttl: 7d
+    base-url: http://localhost:3000/sign
