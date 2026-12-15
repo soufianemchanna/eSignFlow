@@ -36,3 +36,6 @@ esignflow:
   signing:
     token-ttl: 7d
     base-url: http://localhost:3000/sign
+  kafka:
+    topics:
+      signature-events: signature.events

@@ -6,7 +6,7 @@ public record DocumentSentPayload(
         UUID documentId,
         String ownerName,
         UUID ownerId,
-        String title,
+        String documentTitle,
         UUID signerId,
         String signerName,
         String signerEmail,
