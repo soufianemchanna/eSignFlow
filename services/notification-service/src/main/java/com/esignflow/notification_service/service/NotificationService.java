@@ -30,7 +30,7 @@ public class NotificationService {
             log.warn("Skipping event {}: no signer email", event.eventId());
             return;
         }
-        String title = orDefault(p.title(), "Untitled Document");
+        String title = orDefault(p.documentTitle(), "Untitled Document");
         String subject  = "Please sign the document: " + title;
 
         Notification notification = notificationRepository.save(

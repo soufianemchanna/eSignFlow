@@ -6,6 +6,6 @@ public record DocumentCancelledPayload(
         UUID documentId,
         String ownerName,
         UUID ownerId,
-        String title
+        String documentTitle
 ) {
 }

@@ -20,7 +20,7 @@ public record DocumentEvent(
       UUID signerId,
       String signerEmail,
       String signerName,
-      String title,
+      String documentTitle,
       String ownerName
     ){}
 }
