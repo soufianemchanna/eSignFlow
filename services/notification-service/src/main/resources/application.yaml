@@ -34,10 +34,8 @@ management:
         include: health, info, metrics
 esignflow:
   kafka:
-    topic: document.events
+    signature-topic: signature.events
   mail:
     from: no-reply@esignflow.local
-  frontend:
-    base-url: http://localhost:3000
 server:
   port: 8083
