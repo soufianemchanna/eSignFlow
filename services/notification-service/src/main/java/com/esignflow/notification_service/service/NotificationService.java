@@ -5,8 +5,7 @@ import com.esignflow.notification_service.domain.Notification;
 import com.esignflow.notification_service.domain.NotificationRepository;
 import com.esignflow.notification_service.domain.NotificationType;
 import com.esignflow.notification_service.email.EmailService;
-import com.esignflow.notification_service.email.SigningLinkBuilder;
-import com.esignflow.notification_service.event.DocumentEvent;
+import com.esignflow.notification_service.event.SigningLinkEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -15,17 +14,15 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
     private final EmailService emailService;
-    private final SigningLinkBuilder signingLinkBuilder;
     private final NotificationRepository notificationRepository;
 
-    public NotificationService(EmailService emailService, SigningLinkBuilder signingLinkBuilder, NotificationRepository notificationRepository) {
+    public NotificationService(EmailService emailService, NotificationRepository notificationRepository) {
         this.emailService = emailService;
-        this.signingLinkBuilder = signingLinkBuilder;
         this.notificationRepository = notificationRepository;
     }
 
-    public void handleSentForSignature(DocumentEvent event){
-        DocumentEvent.Payload p = event.payload();
+    public void handleSigningLinkCreated(SigningLinkEvent event){
+        SigningLinkEvent.Payload p = event.payload();
         if(p==null || p.signerEmail() == null || p.signerEmail().isBlank()){
             log.warn("Skipping event {}: no signer email", event.eventId());
             return;
@@ -49,7 +46,7 @@ public class NotificationService {
                     orDefault(p.signerName(), "there"),
                     orDefault(p.ownerName(), "Someone"),
                     title,
-                    signingLinkBuilder.buildFor(p.signerId())
+                    p.signingUrl()
             );
             notification.markAsSent();
             log.info("event=PLEASE_SIGN_SENT eventId={} documentId={} signerId={}", event.eventId(), p.documentId(), p.signerId());

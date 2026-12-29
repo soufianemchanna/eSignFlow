@@ -9,28 +9,28 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 @Component
-public class DocumentEventListener {
-    private static final Logger log = LoggerFactory.getLogger(DocumentEventListener.class);
+public class SigningLinkEventListener {
+    private static final Logger log = LoggerFactory.getLogger(SigningLinkEventListener.class);
     private final ObjectMapper objectMapper;
     private final NotificationService notificationService;
 
-    public DocumentEventListener(ObjectMapper objectMapper, NotificationService notificationService) {
+    public SigningLinkEventListener(ObjectMapper objectMapper, NotificationService notificationService) {
         this.objectMapper = objectMapper;
         this.notificationService = notificationService;
     }
 
-    @KafkaListener(topics = "${esignflow.kafka.topic}")
+    @KafkaListener(topics = "${esignflow.kafka.signature-topic}")
     public void onMessage(String message){
-        DocumentEvent event;
+        SigningLinkEvent event;
         try {
-            event = objectMapper.readValue(message, DocumentEvent.class);
+            event = objectMapper.readValue(message, SigningLinkEvent.class);
         } catch (JacksonException e) {
-            log.error("Unparseable event, skipping: {}", message, e);
+            log.error("Unparseable signing link event, skipping: {}", e.getOriginalMessage());
             return;
         }
 
-        if(DocumentEvent.SENT_FOR_SIGNATURE.equals(event.eventType())){
-            notificationService.handleSentForSignature(event);
+        if(SigningLinkEvent.SIGNING_LINK_CREATED.equals(event.eventType())){
+            notificationService.handleSigningLinkCreated(event);
         } else{
             log.debug("Ignoring eventType={} eventId={}", event.eventType(), event.eventId());
         }

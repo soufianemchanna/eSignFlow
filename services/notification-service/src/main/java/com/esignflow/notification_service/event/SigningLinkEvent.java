@@ -6,14 +6,14 @@ import java.time.Instant;
 import java.util.UUID;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record DocumentEvent(
+public record SigningLinkEvent(
     UUID eventId,
     String eventType,
     Instant occurredAt,
     UUID aggregateId,
     Payload payload
 ) {
-    public static final String SENT_FOR_SIGNATURE = "DOCUMENT_SENT_FOR_SIGNATURE";
+    public static final String SIGNING_LINK_CREATED  = "SIGNING_LINK_CREATED";
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Payload(
       UUID documentId,
@@ -21,6 +21,13 @@ public record DocumentEvent(
       String signerEmail,
       String signerName,
       String documentTitle,
-      String ownerName
-    ){}
+      String ownerName,
+      String signingUrl,
+      Instant expiresAt
+    ){
+        @Override
+        public String toString() {
+            return "Payload[documentId=" + documentId + ", signerId=" + signerId + "]";
+        }
+    }
 }
