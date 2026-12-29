@@ -17,9 +17,13 @@ public class KafkaTopicConfig {
             @Value("${esignflow.kafka.topics.signature-events}") String topicName
     ){
         return TopicBuilder.name(topicName)
-                .partitions(1)
+                .partitions(3)
                 .replicas(1)
                 .config(TopicConfig.RETENTION_MS_CONFIG, String.valueOf(Duration.ofHours(24).toMillis()))
+                .config(
+                        TopicConfig.SEGMENT_MS_CONFIG,
+                        String.valueOf(Duration.ofHours(1).toMillis())
+                )
                 .build();
     }
 }
